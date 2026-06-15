@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1B120D;
+  --color-secondary: #2D1B12;
+  --color-accent: #C08A5B;
+  --color-background: #F8F4EE;
+  --color-text-light: #F5E6D3;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+:root {
+  --background: #1B120D;
+  --foreground: #F5E6D3;
+}
+
+/* ─── Base ──────────────────────────────────── */
+
+html {
+  overflow-y: scroll;
+}
+
+/* ─── Lenis Custom Scroll ───────────────────── */
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* ─── Selection ─────────────────────────────── */
+
+::selection {
+  background-color: rgba(192, 138, 91, 0.25);
+  color: #1B120D;
+}
+
+/* ─── Custom Scrollbar ──────────────────────── */
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background-color: #1B120D; }
+::-webkit-scrollbar-thumb { background-color: #C08A5B; border-radius: 2px; }
+
+/* ─── Focus States ──────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid #C08A5B;
+  outline-offset: 3px;
+}
+
+/* ─── Typography Polish (TasteSkill) ────────── */
+
+h1, h2, h3, h4, h5, h6, .font-serif {
+  font-optical-sizing: auto;
+  font-feature-settings: "kern" 1, "liga" 1, "onum" 1;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+/* ─── Grain Texture Utility ─────────────────── */
+
+.bg-grain {
+  background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+  mix-blend-mode: overlay;
+  opacity: 0.04;
+}
+
+/* ─── Image Shimmer Skeleton (Impeccable) ──── */
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.img-skeleton {
+  background: linear-gradient(
+    90deg,
+    #2D1B12 0%,
+    #3D2B22 40%,
+    #2D1B12 80%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.img-skeleton-light {
+  background: linear-gradient(
+    90deg,
+    #F8F4EE 0%,
+    #EDE4D8 40%,
+    #F8F4EE 80%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* ─── Hero Keyframes (Design-Motion-Principles) */
+
+@keyframes ken-burns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.05); }
+}
+
+.animate-ken-burns {
+  animation: ken-burns 20s ease-out forwards;
+}
+
+@keyframes draw-line {
+  0% { transform: scaleY(0); }
+  100% { transform: scaleY(1); }
+}
+
+.animate-draw-line {
+  animation: draw-line 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes scroll-down {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+
+.animate-scroll-down {
+  animation: scroll-down 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* ─── Custom Cursor (Menu Section) ──────────── */
+
+.cursor-coffee:hover {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23C08A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>') 12 12, auto;
+}
+
+/* ─── Hide Scrollbar Utility (Carousel) ─────── */
+
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+
+/* ─── Reduced Motion Respect ────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .animate-ken-burns,
+  .animate-draw-line,
+  .animate-scroll-down,
+  .animate-pulse {
+    animation: none !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
